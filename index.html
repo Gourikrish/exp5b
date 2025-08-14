@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d9decc;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #d32f2f;
+            padding: 15px;
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .cakes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+        .cake {
+            text-align: center;
+            background: rgb(245, 177, 177);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 200px;
+        }
+        .cake img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .order-section {
+            text-align: center;
+            margin: 20px;
+        }
+        .order-form {
+            display: inline-block;
+            background: rgb(215, 153, 153);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: left;
+            width: 300px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #932c4b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #155ab6;
+        }
+        .result {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 18px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>CAKE SHOP</header>
+
+<div class="cakes">
+    <div class="cake">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlH2Bb_0zNjZQkE_3VhJzQmJ_rWPGJ8c1F8A&s">
+        <p>Rainbow Cake – Rs. 300</p>
+    </div>
+    <div class="cake">
+        <img src="https://www.fnp.com/images/pr/l/v20240909174718/velvety-chocolate-truffle-cakes-half-kg_1.jpg">
+        <p>Chocolate Cake – Rs. 200</p>
+    </div>
+    <div class="cake">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStX_ebPIn8pSj9qrWmfmqibl56pkIYR4u2Uw&s" alt="Red Velvet Cake">
+        <p>Red Velvet Cake – Rs. 250</p>
+    </div>
+    <div class="cake">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTntgYexe3oJMd_qjQi_1hd5A19hAnqHLlZQ&s" alt="Black Forest Cake">
+        <p>Black Forest Cake – Rs. 350</p>
+    </div>
+</div>
+
+<div class="order-section">
+    <h2 style="color:rgb(255, 6, 122);">Order Cake</h2>
+    <div class="order-form">
+        <label>Rainbow Cake (Quantity)</label>
+        <input type="number" id="rainbow" value="0" min="0">
+
+        <label>Chocolate Cake (Quantity)</label>
+        <input type="number" id="chocolate" value="0" min="0">
+
+        <label>Red Velvet Cake (Quantity)</label>
+        <input type="number" id="redvelvet" value="0" min="0">
+
+        <label>Black Forest Cake (Quantity)</label>
+        <input type="number" id="blackforest" value="0" min="0">
+
+        <button onclick="calculateBill()">Place Order</button>
+    </div>
+    <div class="result" id="result">Total Price: Rs. 0</div>
+</div>
+
+<script>
+    function calculateBill() {
+        let rainbowQty = parseInt(document.getElementById("rainbow").value) || 0;
+        let chocolateQty = parseInt(document.getElementById("chocolate").value) || 0;
+        let redvelvetQty = parseInt(document.getElementById("redvelvet").value) || 0;
+        let blackforestQty = parseInt(document.getElementById("blackforest").value) || 0;
+
+        let total = (rainbowQty * 300) + (chocolateQty * 200) + (redvelvetQty * 250) + (blackforestQty * 350);
+
+        document.getElementById("result").innerHTML = "Purchase Order Bill!!!<br>Total Price: Rs. " + total;
+    }
+</script>
+
+</body>
+</html>
